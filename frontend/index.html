@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCE UTM | Sistema de Control de Estadías</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style> 
+        .hero-section { background: linear-gradient(135deg, var(--utm-green), var(--utm-dark)); color: white; padding: 100px 0; } 
+        .feature-icon { font-size: 2.5rem; color: var(--utm-green); margin-bottom: 15px; } 
+        .team-card { border: none; border-radius: 15px; background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.05); } 
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3 sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-utm d-flex align-items-center" href="#">
+                <img src="logo (1).png" alt="Logo SCE UTM" style="height: 45px; object-fit: contain;" class="me-2">
+                SCE UTM
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav fw-bold">
+                    <li class="nav-item"><a class="nav-link" href="#que-es">¿Qué es?</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#funciones">Funciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tecnologia">Tecnología</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-utm px-4" href="login.html">Iniciar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section text-center" id="que-es">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Sistema de Control de Estadías (SCE)</h1>
+            <p class="lead mb-5 mx-auto" style="max-width: 800px;">
+                Una plataforma digital diseñada exclusivamente para la <b>Universidad Tecnológica de Morelia (UTM)</b>. 
+                Nuestra solución elimina el papeleo, las confusiones y los retrasos en el proceso de estadías y prácticas profesionales.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" id="funciones">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-utm">¿Por qué usar el SCE UTM?</h2>
+                <p class="text-muted">El objetivo principal es agilizar la comunicación entre alumnos y el departamento de vinculación.</p>
+            </div>
+            
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                        <i class="bi bi-send-check feature-icon"></i>
+                        <h5 class="fw-bold">Envío de Propuestas</h5>
+                        <p class="text-muted small">Los alumnos pueden registrar hasta 3 opciones de empresas priorizadas sin salir de casa.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                        <i class="bi bi-kanban feature-icon"></i>
+                        <h5 class="fw-bold">Gestión de Citas y Avance</h5>
+                        <p class="text-muted small">Los Asesores pueden documentar las revisiones y el % de progreso del proyecto en tiempo real.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                        <i class="bi bi-file-earmark-check feature-icon"></i>
+                        <h5 class="fw-bold">Checklist Digital</h5>
+                        <p class="text-muted small">Los Tutores controlan la entrega física de documentos como la Carta de Aceptación y Liberación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="tecnologia">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h2 class="fw-bold text-utm mb-4">Roles Integrados</h2>
+                    <ul class="list-group list-group-flush shadow-sm rounded-4">
+                        <li class="list-group-item p-3"><i class="bi bi-person-fill text-primary me-2"></i> <b>Alumno:</b> Sube propuestas y ve su progreso.</li>
+                        <li class="list-group-item p-3"><i class="bi bi-building text-warning me-2"></i> <b>Vinculación:</b> Primer filtro de empresas.</li>
+                        <li class="list-group-item p-3"><i class="bi bi-diagram-3 text-info me-2"></i> <b>Subdirección:</b> Asigna tutores y asesores.</li>
+                        <li class="list-group-item p-3"><i class="bi bi-journal-check text-success me-2"></i> <b>Tutor:</b> Valida la documentación.</li>
+                        <li class="list-group-item p-3"><i class="bi bi-graph-up-arrow text-danger me-2"></i> <b>Asesor Externo:</b> Califica el avance técnico.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-5 bg-dark text-white rounded-4 shadow">
+                        <h3 class="fw-bold mb-4">Stack Tecnológico</h3>
+                        <p>Desarrollado con tecnologías estándar de la industria:</p>
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <span class="badge bg-secondary fs-6"><i class="bi bi-filetype-html"></i> HTML5</span>
+                            <span class="badge bg-secondary fs-6"><i class="bi bi-filetype-css"></i> CSS3</span>
+                            <span class="badge bg-primary fs-6"><i class="bi bi-bootstrap"></i> Bootstrap 5</span>
+                            <span class="badge bg-warning text-dark fs-6"><i class="bi bi-filetype-js"></i> Vanilla JS</span>
+                            <span class="badge bg-success fs-6"><i class="bi bi-server"></i> Node.js / Express</span>
+                            <span class="badge bg-info text-dark fs-6"><i class="bi bi-database"></i> MySQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" id="equipo">
+        <div class="container py-4 text-center">
+            <h2 class="fw-bold text-utm mb-5">Equipo de Desarrollo</h2>
+            <div class="row justify-content-center g-4">
+                <div class="col-md-3">
+                    <div class="team-card p-4 h-100 border-top border-4 border-success">
+                        <h5 class="fw-bold text-dark">Diego Kenai Rodriguez Rangel</h5>
+                        <p class="text-muted small mb-0">Desarrollo de Software Multiplataforma</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-card p-4 h-100 border-top border-4 border-success">
+                        <h5 class="fw-bold text-dark">Juan Manuel Molina de la Luz</h5>
+                        <p class="text-muted small mb-0">Desarrollo de Software Multiplataforma</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-card p-4 h-100 border-top border-4 border-success">
+                        <h5 class="fw-bold text-dark">Mauricio Isaid Sanchez Ruiz</h5>
+                        <p class="text-muted small mb-0">Desarrollo de Software Multiplataforma</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="team-card p-4 h-100 border-top border-4 border-success">
+                        <h5 class="fw-bold text-dark">Edwin Abdiel Diaz Abundis</h5>
+                        <p class="text-muted small mb-0">Desarrollo de Software Multiplataforma</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5 text-center">
+        <div class="container">
+            <img src="LOGO-PEQUENO-PAGE.jpg.jpeg" alt="Logo UTM" style="height: 70px; background: white; padding: 5px; border-radius: 8px;" class="mb-4 shadow">
+            
+            <p class="mb-1"><i class="bi bi-geo-alt-fill text-utm"></i> Av. Vicepresidente Pino Suárez 750, Cd. Industrial, Morelia, Mich.</p>
+            <p class="mb-4"><i class="bi bi-envelope-fill text-utm"></i> contacto@ut-morelia.edu.mx | <i class="bi bi-telephone-fill text-utm"></i> (443) 310 0000</p>
+            <hr class="border-secondary">
+            <p class="small text-muted mb-0">© 2026 SCE UTM - Desarrollo Web Integral.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

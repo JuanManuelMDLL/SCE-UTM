@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | SCE UTM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-utm sticky-top mb-5 p-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="navbar-brand fw-bold text-utm fs-4"><i class="bi bi-mortarboard-fill me-2"></i>SCE UTM</span>
+            <div class="d-flex align-items-center gap-3">
+                <span id="txtUser" class="fw-bold text-secondary"></span>
+                <button onclick="logout()" class="btn btn-outline-danger btn-sm rounded-pill px-4 fw-bold shadow-sm">Salir</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="panelMetricas" class="row mb-4 d-none g-3">
+            <div class="col-md-4"><div class="kpi-card"><h6 class="text-muted fw-bold mb-1">Alumnos con Propuesta</h6><h2 id="kpiTotal" class="fw-bold text-dark mb-0">0</h2></div></div>
+            <div class="col-md-4"><div class="kpi-card" style="border-left-color: #0dcaf0;"><h6 class="text-muted fw-bold mb-1">En Revisión (Espera)</h6><h2 id="kpiProceso" class="fw-bold text-info mb-0">0</h2></div></div>
+            <div class="col-md-4"><div class="kpi-card" style="border-left-color: #198754;"><h6 class="text-muted fw-bold mb-1">Alumnos Asignados</h6><h2 id="kpiAprobados" class="fw-bold text-success mb-0">0</h2></div></div>
+            <div class="col-12 mt-2 d-flex gap-2">
+                <button class="btn btn-outline-secondary flex-grow-1 fw-bold" data-bs-toggle="modal" data-bs-target="#modalCenso"><i class="bi bi-bar-chart-fill me-2"></i> Ver Censo Estudiantil</button>
+                <button id="btnAdminUsers" class="btn btn-dark fw-bold d-none px-4" data-bs-toggle="modal" data-bs-target="#modalAdmin"><i class="bi bi-shield-lock-fill me-2"></i> Panel Admin</button>
+            </div>
+        </div>
+
+        <div id="filtrosContainer" class="row mb-4 bg-white p-3 shadow-sm rounded-4 align-items-center d-none g-2 mx-0">
+            <div class="col-md-3"><input type="text" id="buscarAlumno" class="form-control bg-light border-0 shadow-none" placeholder="Buscar..." onkeyup="filtrar()"></div>
+            
+            <div class="col-md-3"><select id="filtroEspecialidad" class="form-select bg-light border-0 shadow-none" onchange="filtrar()"><option value="">Carreras</option><option value="Desarrollo de Software Multiplataforma">DSM</option><option value="Ambientes Virtuales y Negocios Digitales">EVND</option></select></div>
+            <div class="col-md-2"><select id="filtroPeriodo" class="form-select bg-light border-0 shadow-none" onchange="filtrar()"><option value="">Periodo</option><option value="Mayo-Agosto 2026">May-Ago 2026</option><option value="Septiembre-Diciembre 2026">Sep-Dic 2026</option></select></div>
+            <div class="col-md-1"><select id="filtroGrado" class="form-select bg-light border-0 shadow-none px-2" onchange="filtrar()"><option value="">Grado</option><option value="6">6to</option><option value="11">11vo</option></select></div>
+            <div class="col-md-1"><select id="filtroGrupo" class="form-select bg-light border-0 shadow-none px-2" onchange="filtrar()"><option value="">Grupo</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>
+            <div class="col-md-2 d-none" id="divFiltroAsesor"><select id="filtroAsesor" class="form-select bg-light border-0 shadow-none" onchange="filtrar()"><option value="">Asesor Externo</option><option value="4">Griselda</option></select></div>
+        </div>
+
+        <ul class="nav nav-pills mb-4 d-none bg-white p-2 rounded-4 shadow-sm" id="vincTabs">
+            <li class="nav-item"><button id="tabVinc" class="nav-link active" onclick="cambiarFiltroEstatus(this, 'en_vinculacion')">Pendientes Vinc</button></li>
+            <li class="nav-item"><button id="tabSub" class="nav-link" onclick="cambiarFiltroEstatus(this, 'en_subdireccion')">En Subdirección</button></li>
+            <li class="nav-item"><button class="nav-link" onclick="cambiarFiltroEstatus(this, 'aprobado')">Aceptados / Asignados</button></li>
+            <li class="nav-item"><button class="nav-link" onclick="cambiarFiltroEstatus(this, 'rechazado_vinc', 'rechazado_subdir')">Rechazados</button></li>
+        </ul>
+
+        <div class="row align-items-center mb-4">
+            <div class="col-md-7"><h2 class="fw-bold text-dark mb-0" id="tituloHeader">Gestión de <span class="text-utm" id="tituloSeccion">Estadías</span></h2></div>
+            <div class="col-md-5 text-end d-none" id="seccionAlumno">
+                <button id="btnNuevaPropuesta" class="btn btn-utm shadow-sm" data-bs-toggle="modal" data-bs-target="#modalPropuesta"><i class="bi bi-plus-circle me-2"></i> Nueva Propuesta</button>
+            </div>
+        </div>
+
+        <div id="lista" class="row g-4"></div>
+    </div>
+
+    <div class="modal fade" id="modalPropuesta" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <form id="formPropuesta" class="modal-content border-0 shadow-lg p-3" style="border-radius: 20px;">
+                <div class="modal-header border-0 pb-0"><h4 class="fw-bold text-utm mb-0">Registrar Propuesta</h4><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><input type="text" id="empresa_nombre" class="form-control bg-light border-0 py-2" placeholder="Nombre de la Empresa" required></div>
+                        <div class="col-md-6"><input type="text" id="direccion_empresa" class="form-control bg-light border-0 py-2" placeholder="Dirección Física" required></div>
+                        <div class="col-md-6"><input type="text" id="persona_contacto" class="form-control bg-light border-0 py-2" placeholder="Nombre del Contacto" required></div>
+                        <div class="col-md-6"><input type="text" id="telefono_contacto" class="form-control bg-light border-0 py-2" placeholder="Teléfono de Contacto" required></div>
+                        <div class="col-12"><input type="email" id="correo_contacto" class="form-control bg-light border-0 py-2" placeholder="Correo Electrónico (Opcional)"></div>
+                        <div class="col-12"><textarea id="descripcion_propuesta" class="form-control bg-light border-0 py-2" rows="3" placeholder="Descripción..."></textarea></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0"><button type="submit" class="btn btn-utm w-100 py-3 rounded-3">Enviar Propuesta</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalAdmin" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg p-3" style="border-radius: 20px;">
+                <div class="modal-header border-0 pb-0">
+                    <h4 class="fw-bold text-dark mb-0"><i class="bi bi-shield-lock-fill"></i> Crear Personal</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formAdmin">
+                        <div class="row g-3">
+                            <div class="col-12"><input type="text" id="adm_id" class="form-control bg-light border-0" placeholder="Identificador (ej. tutor02)" required></div>
+                            <div class="col-12"><input type="password" id="adm_pass" class="form-control bg-light border-0" placeholder="Contraseña" required></div>
+                            <div class="col-12"><input type="text" id="adm_nombre" class="form-control bg-light border-0" placeholder="Nombre Completo" required></div>
+                            <div class="col-12"><select id="adm_rol" class="form-select bg-light border-0" required><option value="" disabled selected>Rol...</option><option value="vinculacion">Vinculación</option><option value="subdireccion">Subdirección</option><option value="tutor">Tutor</option><option value="asesor">Asesor Externo</option></select></div>
+                            <div class="col-12 mt-4"><button type="submit" class="btn btn-dark w-100 py-2 rounded-3">Crear Usuario</button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCenso" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content border-0 shadow-lg p-3" style="border-radius: 20px;"><div class="modal-header border-0 pb-0"><h4 class="fw-bold text-utm mb-0"><i class="bi bi-bar-chart-fill"></i> Censo Estudiantil</h4><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="bodyCenso"><div class="text-center text-muted my-4"><div class="spinner-border text-success" role="status"></div><p>Cargando datos...</p></div></div></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

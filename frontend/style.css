@@ -1,0 +1,210 @@
+/* Paleta Institucional UTM */
+:root {
+    --utm-green: #006B3F;       /* Verde Oficial UTM */
+    --utm-light: #008f53;       /* Verde claro para botones (Hover) */
+    --utm-dark: #004529;        /* Verde oscuro para contrastes */
+    --soft-bg: #f4f6f8;         /* Fondo gris claro (Anti-fatiga) */
+    --card-bg: #ffffff;         /* Tarjetas blancas limpias */
+    --text-main: #333333;       /* Texto oscuro legible */
+    --text-muted: #6c757d;      /* Texto gris para detalles */
+}
+
+body {
+    background-color: var(--soft-bg);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+}
+
+/* Navbar (Barra superior) */
+.navbar-utm {
+    background: var(--card-bg) !important;
+    border-bottom: 4px solid var(--utm-green);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.text-utm {
+    color: var(--utm-green) !important;
+}
+
+/* Tarjetas de Estadías */
+.card-modern {
+    border: none;
+    border-radius: 16px;
+    background: var(--card-bg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Sombra suave */
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Línea verde arriba de cada tarjeta */
+.card-accent {
+    height: 6px;
+    background: linear-gradient(90deg, var(--utm-green), var(--utm-light));
+    width: 100%;
+}
+
+/* Botones Principales */
+.btn-utm {
+    background: var(--utm-green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: background-color 0.2s;
+}
+
+.btn-utm:hover { 
+    background: var(--utm-dark); 
+    color: white; 
+}
+
+/* Estilos para las Pestañas (Tabs) de Vinculación/Subdirección */
+.nav-pills .nav-link {
+    color: var(--utm-green);
+    font-weight: 600;
+    border-radius: 10px;
+    margin-right: 5px;
+    background-color: transparent;
+    transition: all 0.2s;
+}
+
+.nav-pills .nav-link:hover {
+    background-color: rgba(0, 107, 63, 0.1); /* Fondo verde clarito al pasar el mouse */
+}
+
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+    background-color: var(--utm-green) !important;
+    color: white !important;
+}
+
+/* Tarjetas de Métricas (KPIs) */
+.kpi-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    border-left: 6px solid var(--utm-green);
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+/* Badges (Etiquetas de Estatus) */
+.badge-status {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* --- ESTILOS ESPECÍFICOS PARA EL LOGIN --- */
+.login-body {
+    height: 100vh; /* Obliga al fondo a usar el 100% de la pantalla */
+    background-color: var(--soft-bg);
+}
+
+.card-login {
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08); /* Sombra elegante */
+    border-top: 8px solid var(--utm-green); /* Detalle institucional UTM */
+}
+
+/* Paleta Institucional UTM */
+:root {
+    --utm-green: #006B3F;
+    --utm-light: #008f53;
+    --utm-dark: #004529;
+    --soft-bg: #f4f6f8; /* Gris anti-fatiga */
+    --card-bg: #ffffff;
+    --text-main: #2c3e50;
+}
+
+body {
+    background-color: var(--soft-bg);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-main);
+}
+
+/* Navbar */
+.navbar-utm {
+    background: var(--card-bg) !important;
+    border-bottom: 4px solid var(--utm-green);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.text-utm { color: var(--utm-green) !important; }
+
+/* Botones */
+.btn-utm {
+    background-color: var(--utm-green) !important;
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: background-color 0.2s;
+}
+
+.btn-utm:hover { background-color: var(--utm-light) !important; }
+
+/* Tarjetas */
+.card-modern {
+    border: none;
+    border-radius: 16px;
+    background: var(--card-bg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card-accent {
+    height: 6px;
+    background: linear-gradient(90deg, var(--utm-green), var(--utm-light));
+    width: 100%;
+}
+
+/* Pestañas */
+.nav-pills .nav-link {
+    color: var(--utm-green);
+    font-weight: 600;
+    border-radius: 10px;
+    margin-right: 5px;
+}
+.nav-pills .nav-link:hover { background-color: rgba(0, 107, 63, 0.1); }
+.nav-pills .nav-link.active {
+    background-color: var(--utm-green) !important;
+    color: white !important;
+}
+
+/* KPIs */
+.kpi-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    border-left: 6px solid var(--utm-green);
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+/* --- FIX: ESTILOS PARA CENTRAR EL LOGIN --- */
+.login-body {
+    height: 100vh;
+    background-color: var(--soft-bg);
+}
+
+.card-login {
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    border-top: 8px solid var(--utm-green);
+}
+
+/* Para la lista compacta de tutores/asesores */
+.hover-bg:hover { background-color: #f8f9fa; }
